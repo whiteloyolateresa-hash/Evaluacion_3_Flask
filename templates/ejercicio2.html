@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<h1>Ejercicio 2</h1>
+<p>Ingresa tres nombres diferentes.</p>
+
+<form method="POST">
+    <label for="nombre1">Nombre 1</label>
+    <input type="text" id="nombre1" name="nombre1" required
+           value="{{ request.form.get('nombre1', '') }}">
+
+    <label for="nombre2">Nombre 2</label>
+    <input type="text" id="nombre2" name="nombre2" required
+           value="{{ request.form.get('nombre2', '') }}">
+
+    <label for="nombre3">Nombre 3</label>
+    <input type="text" id="nombre3" name="nombre3" required
+           value="{{ request.form.get('nombre3', '') }}">
+
+    <button type="submit">Enviar</button>
+</form>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if nombre_mayor %}
+<div class="resultado">
+    <p>Nombre con mayor cantidad de caracteres:
+        <strong>{{ nombre_mayor }}</strong>
+    </p>
+    <p>Cantidad de caracteres: {{ cantidad }}</p>
+</div>
+{% endif %}
+
+<a href="{{ url_for('inicio') }}">Volver al menú</a>
+{% endblock %}
